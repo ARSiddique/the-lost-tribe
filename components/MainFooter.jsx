@@ -10,7 +10,6 @@ const LOGO_SRC = "/tlt-logo.jpeg";
 export function MainFooter() {
   const PHONE_DISPLAY = site.phone || "+1 610 862 6680";
   const PHONE_TEL = site.phoneTel || "tel:+16108626680";
-  const WHATSAPP = site.whatsappLink || "https://wa.me/16108626680";
   const MAPS = site.mapsLink;
 
   return (
@@ -87,14 +86,16 @@ export function MainFooter() {
                     Call: <span className="text-white">{PHONE_DISPLAY}</span>
                   </a>
 
-                  <a
-                    href={WHATSAPP}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-white/80 hover:text-white"
-                  >
-                    WhatsApp: <span className="text-white">Message us</span>
-                  </a>
+                  {MAPS ? (
+                    <a
+                      href={MAPS}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-white/80 hover:text-white"
+                    >
+                      Directions: <span className="text-white">Open Maps</span>
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </FadeIn>

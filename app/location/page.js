@@ -15,11 +15,7 @@ export const metadata = {
 // single-line address for directions + copy
 const ADDRESS_ONE_LINE = `${site.name}, ${site.addressLine1}, ${site.addressLine2}`;
 
-const ADDRESS_LINES = [
-  site.name,
-  site.addressLine1,
-  site.addressLine2,
-];
+const ADDRESS_LINES = [site.name, site.addressLine1, site.addressLine2];
 
 const GMAPS_PLACE = site.mapsLink;
 
@@ -123,43 +119,48 @@ export default function LocationPage() {
 
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-white/75">
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-medium text-white">Tonight at {site.name}</span>
+                  <span className="font-medium text-white">
+                    Tonight at {site.name}
+                  </span>
                   <span>Slow-fire mains, warm room energy.</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="rounded-full bg-black/70 px-3 py-1">Halal kitchen</span>
-                  <span className="rounded-full bg-black/70 px-3 py-1">Evening dining</span>
+                  <span className="rounded-full bg-black/70 px-3 py-1">
+                    Halal kitchen
+                  </span>
+                  <span className="rounded-full bg-black/70 px-3 py-1">
+                    Evening dining
+                  </span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* CTA buttons */}
-         <div className="mt-6 flex flex-wrap gap-3">
-  <a
-    href={GMAPS_DIRECTIONS}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-black shadow-[0_18px_45px_rgba(0,0,0,0.7)] hover:brightness-110 active:scale-95 transition"
-  >
-    Get directions
-  </a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={GMAPS_DIRECTIONS}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-black shadow-[0_18px_45px_rgba(0,0,0,0.7)] hover:brightness-110 active:scale-95 transition"
+            >
+              Get directions
+            </a>
 
-  <a
-    href={GMAPS_PLACE}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm text-white hover:bg-white/10 active:scale-95 transition"
-  >
-    View on Google Maps
-  </a>
+            <a
+              href={GMAPS_PLACE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm text-white hover:bg-white/10 active:scale-95 transition"
+            >
+              View on Google Maps
+            </a>
 
-  <CopyButton
-    text={ADDRESS_ONE_LINE}
-    className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm text-white/80 hover:bg-white/10 active:scale-95 transition"
-  />
-</div>
-
+            <CopyButton
+              text={ADDRESS_ONE_LINE}
+              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm text-white/80 hover:bg-white/10 active:scale-95 transition"
+            />
+          </div>
         </div>
       </section>
 
@@ -180,36 +181,36 @@ export default function LocationPage() {
                 ))}
               </ul>
             </div>
-
-            {/* Contact (NO email) */}
+            
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-5 backdrop-blur">
               <h3 className="text-xs uppercase tracking-[0.24em] text-muted-foreground">
                 Reservations
               </h3>
+
               <div className="mt-3 space-y-3 text-sm">
                 <p>
                   Call:{" "}
-                  <a href={site.phoneTel} className="text-amber-300 hover:underline">
+                  <a
+                    href={site.phoneTel}
+                    className="text-amber-300 hover:underline"
+                  >
                     {site.phone}
                   </a>
                 </p>
-                <p>
-                  WhatsApp:{" "}
-                  <a
-                    href={`${site.whatsappLink}?text=${encodeURIComponent(
-                      "Hello! I'd like to book a table at The Lost Tribe."
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-amber-300 hover:underline"
-                  >
-                    Message us
-                  </a>
+
+                <p className="text-xs text-muted-foreground">
+                  For same-day reservations, calling is fastest.
                 </p>
+
+                <div className="pt-1">
+                  <Link
+                    href="/reservations"
+                    className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs text-white/85 hover:bg-white/10 active:scale-95 transition"
+                  >
+                    Reservations page →
+                  </Link>
+                </div>
               </div>
-              <p className="mt-4 text-xs text-muted-foreground">
-                For reservations and quick questions, call or WhatsApp.
-              </p>
             </div>
 
             {/* Parking + Address */}
@@ -218,7 +219,8 @@ export default function LocationPage() {
                 Parking
               </h3>
               <p className="mt-3 text-sm text-foreground/90">
-                Street parking available nearby. Arrive a few minutes early to find a comfortable spot.
+                Street parking available nearby. Arrive a few minutes early to
+                find a comfortable spot.
               </p>
 
               <h3 className="mt-6 text-xs uppercase tracking-[0.24em] text-muted-foreground">

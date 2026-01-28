@@ -8,6 +8,9 @@
   --accent: #c99a4b;
   --card: #141016;
   --border-subtle: 255 255 255 / .10;
+
+  /* ✅ Force dark UI for browser widgets (scrollbars, form controls, etc.) */
+  color-scheme: dark;
 }
 
 /* ---- Tailwind v4 theme tokens ---- */
@@ -20,20 +23,13 @@
   --color-border-subtle: rgb(var(--border-subtle));
 }
 
-/* Light mode (optional) */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f6f0e9;
-    --fg: #261711;
-    --muted: #6f5a4a;
-    --accent: #c99a4b;
-    --card: #ffffff;
-    --border-subtle: 0 0 0 / .06;
-  }
-}
+/* ✅ REMOVED prefers-color-scheme light block
+   (it was auto-switching to light mode based on system setting)
+*/
 
 /* Base */
-html, body {
+html,
+body {
   height: 100%;
 }
 

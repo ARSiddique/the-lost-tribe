@@ -1,15 +1,17 @@
-// app/contact/page.jsx
 import Link from "next/link";
-import { Phone, MessageSquareText, MapPin, Clock } from "lucide-react";
+import { Phone, MapPin, Clock } from "lucide-react";
 import { site } from "@/lib/siteConfig";
 
 export const metadata = {
   title: "Contact — The Lost Tribe",
   description:
-    "Reservations and questions at The Lost Tribe. Call or WhatsApp, view hours, and get directions.",
+    "Reservations and questions at The Lost Tribe. Call to reserve, view hours, and get directions.",
 };
 
 export default function ContactPage() {
+  const PHONE_TEL = site.phoneTel || "tel:+16108626680";
+  const PHONE_DISPLAY = site.phone || "+1 610 862 6680";
+
   return (
     <main className="relative min-h-screen bg-[#050608] text-white">
       {/* global soft glow background */}
@@ -22,31 +24,20 @@ export default function ContactPage() {
         </p>
 
         <h1 className="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">
-          Call or WhatsApp to reserve.
+          Call to reserve.
         </h1>
 
         <p className="mt-4 max-w-2xl text-sm text-white/70 sm:text-base">
-          Reservations are handled by phone or WhatsApp. For quick questions,
-          message us and we’ll confirm availability.
+          Reservations are handled by phone. For same-day reservations, calling is fastest.
         </p>
 
         <div className="mt-7 flex flex-wrap gap-3">
           <a
-            href={site.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={PHONE_TEL}
             className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-medium text-black hover:brightness-110"
           >
-            <MessageSquareText className="h-4 w-4" />
-            WhatsApp
-          </a>
-
-          <a
-            href={site.phoneTel}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-6 py-3 text-xs font-medium text-white/90 backdrop-blur hover:bg-white/10"
-          >
             <Phone className="h-4 w-4" />
-            Call {site.phone}
+            Call {PHONE_DISPLAY}
           </a>
 
           <a
@@ -113,9 +104,7 @@ export default function ContactPage() {
 
           {/* Right: Map */}
           <div className="rounded-3xl border border-white/10 bg-black/70 p-6 backdrop-blur-xl shadow-[0_22px_65px_rgba(0,0,0,0.85)]">
-            <p className="text-xs tracking-[0.32em] text-amber-200/85">
-              MAP
-            </p>
+            <p className="text-xs tracking-[0.32em] text-amber-200/85">MAP</p>
 
             <h2 className="mt-3 text-xl font-semibold md:text-2xl">
               Find us easily.

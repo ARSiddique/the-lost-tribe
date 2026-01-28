@@ -1,16 +1,16 @@
-// app/reservations/page.jsx
+
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, MessageCircle, Clock, Users, MapPin } from "lucide-react";
+import { Phone, Clock, Users, MapPin } from "lucide-react";
 import { site } from "@/lib/siteConfig";
 
 export const metadata = {
   title: "Reservations — The Lost Tribe",
   description:
-    "Reserve your table at The Lost Tribe by WhatsApp or phone. Limited seating nightly.",
+    "Reserve your table at The Lost Tribe by phone. Limited seating nightly.",
 };
 
-// Keep schema simple + accurate (no email/SMS)
+// Keep schema simple + accurate
 const schema = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
@@ -19,18 +19,9 @@ const schema = {
   telephone: site.phoneTel?.replace("tel:", "") || "+16108626680",
 };
 
-function cx(...a) {
-  return a.filter(Boolean).join(" ");
-}
-
 export default function ReservationsPage() {
   const PHONE_TEL = site.phoneTel || "tel:+16108626680";
   const PHONE_DISPLAY = site.phone || "+1 610 862 6680";
-
-  const WA_RAW = site.whatsapp || "+16108626680";
-  const WA_DIGITS = String(WA_RAW).replace(/\D/g, "");
-  const WA_MSG =
-    "Hello! I'd like to reserve a table at The Lost Tribe. Please share availability for today.";
 
   // If you already set a maps link in siteConfig, it will use it; otherwise fallback:
   const MAP_LINK =
@@ -67,8 +58,8 @@ export default function ReservationsPage() {
             </h1>
 
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 md:text-base">
-              Seating is limited each night. To reserve, message us on WhatsApp
-              or call. For same-day reservations, calling is fastest.
+              Seating is limited each night. To reserve, call us directly. For
+              same-day reservations, calling is fastest.
             </p>
 
             {/* Key info chips */}
@@ -88,20 +79,8 @@ export default function ReservationsPage() {
               ))}
             </div>
 
-            {/* Primary CTAs */}
+            {/* Primary CTA (Call only) */}
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
-              <Link
-                href={`https://wa.me/${WA_DIGITS}?text=${encodeURIComponent(
-                  WA_MSG
-                )}`}
-                target="_blank"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-[0_20px_55px_rgba(0,0,0,0.65)] hover:brightness-110 active:scale-[0.99] transition"
-                aria-label="Reserve on WhatsApp"
-              >
-                <MessageCircle className="h-5 w-5" />
-                Reserve on WhatsApp
-              </Link>
-
               <Link
                 href={PHONE_TEL}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black shadow-[0_20px_55px_rgba(0,0,0,0.65)] hover:brightness-110 active:scale-[0.99] transition"
@@ -115,7 +94,7 @@ export default function ReservationsPage() {
             {/* What to include */}
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
               <p className="text-xs uppercase tracking-[0.24em] text-white/60">
-                When you message us, please share
+                When you call, please share
               </p>
               <ul className="mt-3 space-y-2 text-sm text-white/80">
                 <li>• Date (today / tomorrow / a specific date)</li>
@@ -124,7 +103,7 @@ export default function ReservationsPage() {
                 <li>• Any special notes (optional)</li>
               </ul>
               <p className="mt-3 text-xs text-white/55">
-                We’ll reply with availability and confirm your slot.
+                We’ll confirm availability and reserve your slot.
               </p>
             </div>
 
@@ -168,7 +147,7 @@ export default function ReservationsPage() {
 
               <div className="border-t border-white/10 px-5 py-4 text-xs text-white/80">
                 <p className="font-semibold text-amber-200">
-                  Quick reservation through WhatsApp or phone.
+                  Quick reservation by phone.
                 </p>
                 <p className="mt-1 text-[11px] text-white/55">
                   Fast confirmation • Same-day: call recommended
@@ -207,7 +186,6 @@ export default function ReservationsPage() {
               If you don’t get a reply right away, please try calling — we may be
               serving guests.
             </p>
-          
           </div>
         </div>
       </section>

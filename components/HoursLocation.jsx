@@ -4,6 +4,9 @@ import Link from "next/link";
 import { site } from "@/lib/siteConfig";
 
 export default function HoursLocation() {
+  const PHONE_TEL = site.phoneTel || "tel:+16108626680";
+  const PHONE_DISPLAY = site.phone || "+1 610 862 6680";
+
   return (
     <section className="bg-[#0b0908] text-white">
       <div className="mx-auto max-w-6xl px-4 py-16 grid gap-10 md:grid-cols-2">
@@ -49,26 +52,15 @@ export default function HoursLocation() {
             Reserve Your Table
           </h3>
           <p className="text-white/70 mb-6">
-            For reservations, call or WhatsApp. We’ll confirm as fast as possible.
+            For reservations, call us — we’ll confirm as fast as possible.
           </p>
 
           <div className="relative z-10 flex flex-wrap gap-3">
             <a
-              href={site.phoneTel}
+              href={PHONE_TEL}
               className="inline-flex items-center rounded-full bg-accent px-6 py-2.5 text-black font-medium hover:brightness-110"
             >
-              Call {site.phone}
-            </a>
-
-            <a
-              href={`${site.whatsappLink}?text=${encodeURIComponent(
-                "Hello! I'd like to book a table at The Lost Tribe."
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full border border-white/20 px-6 py-2.5 text-white/90 hover:bg-white/10"
-            >
-              WhatsApp
+              Call {PHONE_DISPLAY}
             </a>
 
             <Link
@@ -76,6 +68,13 @@ export default function HoursLocation() {
               className="inline-flex items-center rounded-full border border-white/20 px-6 py-2.5 text-white/90 hover:bg-white/10"
             >
               View Menu
+            </Link>
+
+            <Link
+              href="/reservations"
+              className="inline-flex items-center rounded-full border border-white/20 px-6 py-2.5 text-white/90 hover:bg-white/10"
+            >
+              Reservations
             </Link>
           </div>
 
