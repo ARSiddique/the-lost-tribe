@@ -11,9 +11,9 @@ const slug = (s) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 const heroHighlights = [
-  "Mutton Shinwari Karahi (Full)",
-  "Mixed Grill (Full)",
-  "Chicken Boneless Handi",
+  "Lamb Shank Pulao",
+  "Mix Grill Platter (Serves 2–4)",
+  "Kachi Biryani",
 ];
 
 const clampIndex = (i, len) => {
